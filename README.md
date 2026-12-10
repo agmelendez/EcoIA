@@ -26,7 +26,11 @@ La verificación comprueba que los enlaces lleguen a los mismos archivos desde l
 - `documentos/articulo.html` es el fragmento del manuscrito que el generador integra en el sitio. El artículo publicado se consulta en HTML y PDF.
 - `site/recursos/` contiene los documentos y datos que aparecerán públicamente. Mantenga `parametros.json`, los CSV y el paquete reproducible en la misma versión del estudio.
 
-## Publicar cuando se vincule el repositorio
+## Publicación en GitHub Pages
+
+El [portal de EcoIA](https://agmelendez.github.io/EcoIA/) se genera en `site/`. El `index.html` en la raíz abre la portada cuando Pages sirve el repositorio desde la rama principal. El flujo de GitHub Actions empaqueta únicamente `site/`.
+
+### Configurar el flujo en otro repositorio
 
 1. Integre el contenido de esta carpeta en el repositorio remoto. El flujo presupone una rama `main`. Si la rama principal usa otro nombre, actualice el disparador y la condición del flujo antes de desplegar.
 2. En **Settings → Pages → Build and deployment → Source**, elija **GitHub Actions**. Habilite **Enforce HTTPS** cuando esté disponible.
