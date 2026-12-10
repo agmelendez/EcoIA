@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "version": "4.0",
+  "preset": "Conteos agregados",
+  "mode": "observed",
+  "shares": {
+    "ChatGPT": 60,
+    "Gemini": 15,
+    "Claude": 25
+  },
+  "energy": {
+    "ChatGPT": 2.9,
+    "Gemini": 2.109090909090909,
+    "Claude": 3.5
+  },
+  "direct": {
+    "ChatGPT": 0.33448275862068966,
+    "Gemini": 1.0833333333333335,
+    "Claude": 0.33448275862068966
+  },
+  "equivalents": {
+    "microwave_w": 1200,
+    "microwave_minutes": 5,
+    "tv_w": 81,
+    "shower_l": 80,
+    "car_kg_per_km": 0.24419887854927225
+  },
+  "periods": [
+    {
+      "label": "2025-01",
+      "kind": "observed",
+      "intensity": 1,
+      "rho": {
+        "ChatGPT": 1,
+        "Gemini": 1,
+        "Claude": 1
+      },
+      "grid": {
+        "label": "Referencia de EE. UU. derivada de OpenAI",
+        "hydro": 1,
+        "water_base": 1.9655172413793105,
+        "water_hydro": 1.8275862068965518,
+        "carbon": 0.5172413793103449
+      },
+      "counts": {
+        "ChatGPT": 120,
+        "Gemini": 20,
+        "Claude": null
+      }
+    },
+    {
+      "label": "2025-02",
+      "kind": "observed",
+      "intensity": 1,
+      "rho": {
+        "ChatGPT": 1,
+        "Gemini": 1,
+        "Claude": 1
+      },
+      "grid": {
+        "label": "Referencia de EE. UU. derivada de OpenAI",
+        "hydro": 1,
+        "water_base": 1.9655172413793105,
+        "water_hydro": 1.8275862068965518,
+        "carbon": 0.5172413793103449
+      },
+      "counts": {
+        "ChatGPT": 0,
+        "Gemini": null,
+        "Claude": 50
+      }
+    },
+    {
+      "label": "2025-03",
+      "kind": "observed",
+      "intensity": 1,
+      "rho": {
+        "ChatGPT": 1,
+        "Gemini": 1,
+        "Claude": 1
+      },
+      "grid": {
+        "label": "Referencia de EE. UU. derivada de OpenAI",
+        "hydro": 1,
+        "water_base": 1.9655172413793105,
+        "water_hydro": 1.8275862068965518,
+        "carbon": 0.5172413793103449
+      },
+      "counts": {
+        "ChatGPT": null,
+        "Gemini": null,
+        "Claude": null
+      }
+    },
+    {
+      "label": "2025-04",
+      "kind": "observed",
+      "intensity": 1,
+      "rho": {
+        "ChatGPT": 1,
+        "Gemini": 1,
+        "Claude": 1
+      },
+      "grid": {
+        "label": "Referencia de EE. UU. derivada de OpenAI",
+        "hydro": 1,
+        "water_base": 1.9655172413793105,
+        "water_hydro": 1.8275862068965518,
+        "carbon": 0.5172413793103449
+      },
+      "counts": {
+        "ChatGPT": 150,
+        "Gemini": 10,
+        "Claude": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": "4.0",
+  "platforms": ["ChatGPT", "Gemini", "Claude"],
+  "presets": {
+    "Conservador": {"days": 4, "queries": 15, "intensity": 1},
+    "Central": {"days": 5, "queries": 30, "intensity": 2},
+    "Intensivo": {"days": 6, "queries": 50, "intensity": 3}
+  },
+  "reference_weeks": 202,
+  "reference": {
+    "chat_mean_wh": 2.9,
+    "chat_median_wh": 0.33,
+    "chat_direct_ml": 0.97,
+    "chat_indirect_ml": 11,
+    "chat_indirect_nohydro_ml": 5.7,
+    "chat_co2_g": 1.5,
+    "gemini_median_wh": 0.24,
+    "gemini_direct_median_ml": 0.26,
+    "claude_hypothesis_wh": 3.5
+  },
+  "scenario_ranges": {
+    "gemini_ratio": [1, 15],
+    "claude_wh": [1, 8],
+    "grid_scale": [0.75, 1.5],
+    "early_rho": [0.75, 1.5],
+    "dependence": [-0.5, 0, 0.5]
+  },
+  "equivalences": {"microwave_w": 1200, "microwave_minutes": 5, "tv_w": 81, "shower_l": 80, "car_kg_per_km": 0.24419887854927225},
+  "source_ids": {"reference_chat": "OA", "reference_gemini": "GL", "reference_claude": "AN_CARD; AN_USAGE", "car": "EPA", "tv": "OA"}
+}

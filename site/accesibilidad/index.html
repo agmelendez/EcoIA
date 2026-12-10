@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Preferencias de lectura, navegación con teclado y tratamiento local de datos.">
+<title>Accesibilidad y privacidad | EcoIA</title>
+<link rel="icon" href="../assets/ecoia.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/portal.css">
+
+<script src="../assets/preferencias.js" defer></script>
+
+</head>
+<body>
+<a class="button primary skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html" aria-label="EcoIA, inicio"><img src="../assets/ecoia.svg" width="32" height="32" alt="" aria-hidden="true">Eco<span>IA</span></a>
+    <nav class="nav" aria-label="Navegación principal"><a href="../index.html">Inicio</a><a href="../calcular/index.html">Simulador</a><a href="../biblioteca/index.html">Fuentes y datos</a></nav>
+    <details class="preferences" id="preferencias" hidden>
+      <summary>Accesibilidad</summary>
+      <div class="preferences-body">
+        <button id="preferencia-contraste" aria-pressed="false" hidden>Contraste alto</button>
+        <button id="preferencia-texto" aria-pressed="false" hidden>Texto ampliado</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="contenido" tabindex="-1">
+<article class="wrap reading">
+  <header class="page-head"><h1>Accesibilidad y privacidad</h1><p class="lead">Opciones de lectura, navegación y control de tus datos en EcoIA.</p></header>
+  <section aria-labelledby="acceso">
+    <h2 id="acceso">Usá el portal con tus preferencias</h2>
+    <ul class="resource-list">
+      <li>Al comienzo de cada página, el enlace «Saltar al contenido» evita recorrer el menú repetidamente.</li>
+      <li>Podés recorrer el sitio con Tab y Mayús + Tab, activar enlaces con Enter y usar Espacio para los botones. El borde de foco identifica el control activo.</li>
+      <li>El menú «Accesibilidad» permite activar contraste alto o texto ampliado. También podés usar el zoom habitual del navegador.</li>
+      <li>El simulador ofrece los valores de los gráficos en texto y tablas. Las tablas anchas permiten desplazamiento horizontal sin ampliar el resto de la página.</li>
+      <li>El <a href="../articulo/index.html">artículo en HTML</a> incluye encabezados, tablas y ecuaciones en MathML. Los <a href="../biblioteca/index.html#datos">archivos CSV</a> sirven de alternativa para consultar los valores exactos.</li>
+    </ul>
+    <p class="muted">El diseño toma como referencia WCAG 2.2 AA. La experiencia puede variar según el navegador y la tecnología de apoyo. <a href="https://www.w3.org/TR/WCAG22/">Consultar WCAG 2.2 en W3C</a>.</p>
+  </section>
+  <section aria-labelledby="privacidad">
+    <h2 id="privacidad">Qué pasa con tus datos</h2>
+    <p>Las entradas del simulador y el JSON que elijás importar se procesan en el navegador. Si exportás un resultado, el navegador guarda un archivo en tu dispositivo. EcoIA conserva únicamente las preferencias de texto y contraste entre visitas, cuando el almacenamiento local está disponible.</p>
+    <p>El sitio sirve archivos estáticos y prescinde de formularios de envío, cuentas, rastreadores y servicios de cálculo externos. GitHub Pages suministra el alojamiento. Los enlaces a estudios externos abren el sitio que publica cada fuente.</p>
+  </section>
+  <section aria-labelledby="seguridad">
+    <h2 id="seguridad">Importación y exportación</h2>
+    <p>El visor valida la estructura y el tamaño de las configuraciones, representa los valores importados como texto y protege los campos de texto al exportar CSV. El sitio limita los scripts y estilos al alojamiento del portal mediante una política de seguridad de contenido.</p>
+    <p class="toolbar"><a class="button primary" href="../calcular/index.html">Ir al simulador</a><a class="button" href="../biblioteca/index.html">Consultar las fuentes</a></p>
+  </section>
+</article>
+</main>
+<footer class="footer"><div class="wrap"><p>EcoIA 4.0 · Agustín Gómez Meléndez</p><p><a href="../accesibilidad/index.html">Accesibilidad y privacidad</a></p></div></footer>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Artículos, datos, parámetros y paquete reproducible de EcoIA.">
+<title>Fuentes y datos | EcoIA</title>
+<link rel="icon" href="../assets/ecoia.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/portal.css">
+
+<script src="../assets/preferencias.js" defer></script>
+
+</head>
+<body>
+<a class="button primary skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html" aria-label="EcoIA, inicio"><img src="../assets/ecoia.svg" width="32" height="32" alt="" aria-hidden="true">Eco<span>IA</span></a>
+    <nav class="nav" aria-label="Navegación principal"><a href="../index.html">Inicio</a><a href="../calcular/index.html">Simulador</a><a href="../biblioteca/index.html" aria-current="page">Fuentes y datos</a></nav>
+    <details class="preferences" id="preferencias" hidden>
+      <summary>Accesibilidad</summary>
+      <div class="preferences-body">
+        <button id="preferencia-contraste" aria-pressed="false" hidden>Contraste alto</button>
+        <button id="preferencia-texto" aria-pressed="false" hidden>Texto ampliado</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="contenido" tabindex="-1">
+<div class="wrap">
+  <div class="page-head"><h1>Fuentes y datos</h1><p class="lead">Consultá los estudios de referencia, los resultados y el código con que se construyó EcoIA.</p></div>
+  <section class="section" aria-labelledby="publicaciones">
+    <h2 id="publicaciones">Artículos de referencia</h2>
+    <div class="cards two">
+      <article class="card">
+        <h3>Estudio de EcoIA 4.0</h3><p>Agustín Gómez Meléndez. CIOdD-UCR / UNED. Diciembre de 2026.</p>
+        <ul class="resource-list">
+          <li><a href="../articulo/index.html">Leer el artículo en HTML</a></li>
+          <li><a href="../recursos/articulo_EcoIA_v4.pdf">Descargar el artículo (PDF)</a></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Artículo semilla de OpenAI</h3><p>Chun, Donnelly, Mohammad y Gaubert. <cite>Inference Water and Energy Use</cite>. Diciembre de 2026.</p>
+        <ul class="resource-list"><li><a href="https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf">Abrir el artículo original de OpenAI (PDF oficial)</a></li></ul>
+      </article>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="datos">
+    <h2 id="datos">Datos y trazabilidad</h2>
+    <div class="cards two">
+      <article class="card"><h3>Resultados reproducibles</h3><ul class="resource-list">
+        <li><a href="../recursos/datos/escenarios.csv" download>Escenarios Conservador, Central e Intensivo (CSV)</a></li>
+        <li><a href="../recursos/datos/sensibilidad_v4.csv" download>Percentiles de sensibilidad v4.0 (CSV)</a></li>
+        <li><a href="../recursos/datos/sensibilidad_individual.csv" download>Sensibilidad por supuesto (CSV)</a></li>
+        <li><a href="../recursos/datos/diferencias_energia.csv" download>Diferencias pareadas de energía (CSV)</a></li>
+        <li><a href="../recursos/datos/estabilidad_mc.csv" download>Estabilidad Monte Carlo por semilla (CSV)</a></li>
+      </ul></article>
+      <article class="card"><h3>Fuentes y método</h3><ul class="resource-list">
+        <li><a href="../recursos/fuentes/parametros.json" download>Registro de parámetros (JSON)</a></li>
+        <li><a href="../recursos/fuentes/evidencia.csv" download>Matriz de evidencia (CSV)</a></li>
+        <li><a href="../recursos/fuentes/trazabilidad.csv" download>Matriz de trazabilidad (CSV)</a></li>
+        <li><a href="../recursos/fuentes/manifiesto.csv" download>Manifiesto de fuentes (CSV)</a></li>
+        <li><a href="../articulo/index.html#3-metodos">Métodos y ecuaciones en HTML</a> · <a href="../recursos/fuentes/protocolo.md" download>Protocolo (Markdown)</a></li>
+        <li><a href="../recursos/AUDITORIA.md" download>Control técnico del estudio (Markdown)</a></li>
+      </ul></article>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="paquete">
+    <h2 id="paquete">Reproducí el estudio</h2>
+    <p class="measure">El paquete reúne el artículo, el visor de uso sin conexión, los scripts, las figuras, los datos y la guía de reproducción.</p>
+    <div class="toolbar"><a class="button primary" href="../recursos/EcoIA_v4_completo.zip" download>Descargar paquete de reproducción (ZIP)</a><a class="button" href="../recursos/datos/conteos_sinteticos.json" download>Configuración sintética de ejemplo (JSON)</a></div>
+    <p class="small muted">Los conteos de ejemplo son sintéticos. <a href="../recursos/datos/conteos_sinteticos.csv" download>Ver el ejemplo de conteos (CSV)</a>.</p>
+  </section>
+</div>
+</main>
+<footer class="footer"><div class="wrap"><p>EcoIA 4.0 · Agustín Gómez Meléndez</p><p><a href="../accesibilidad/index.html">Accesibilidad y privacidad</a></p></div></footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+id,afirmacion,resultado,metodo,evidencia,verificacion
+R01,Escenario central de referencia,datos/escenarios.csv,motor.js y verificar.js,E01; E04; E05; E07; H01; H02; H03; H04,Cotejo de nueve casos frente a v3
+R02,Reducción de agua indirecta de 48.2 por ciento,datos/sensibilidad_individual.csv,motor.js y sensibilidad.py,E01; E05; E06; H04,Cotejo manual y pruebas con ambos extremos
+R03,El P95 ChatGPT cambia entre 258.82 y 322.35 kWh,datos/sensibilidad_v4.csv,sensibilidad.py,H05; E01,Comparación entre asociaciones latentes y cotejo de CSV
+R04,Las diferencias pareadas contienen ambos signos,datos/diferencias_energia.csv,sensibilidad.py,E01; H01; H02; H05,Cotejo de extremos por plataforma
+R05,Mayor amplitud Monte Carlo de 2.47 por ciento,datos/estabilidad_mc.csv,sensibilidad.py,H05,Cotejo de 36 combinaciones de plataforma indicador y percentil
+R06,Primera mitad 0.75 o 1.50 produce 153.77 o 219.68 kWh,datos/sensibilidad_individual.csv,motor.js y sensibilidad.py,E01; E11,Suma de mitades y caso temporal de prueba
+R07,Equivalencia central con aproximadamente 372 km,datos/escenarios.csv,motor.js y verificar.js,E07; E15,Conversión de kg CO2e por milla y kilómetros

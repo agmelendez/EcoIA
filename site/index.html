@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estimá electricidad, agua y emisiones de escenarios de uso de ChatGPT, Gemini y Claude.">
+<title>EcoIA | Estimá el consumo de recursos de la IA</title>
+<link rel="icon" href="./assets/ecoia.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/portal.css">
+
+<script src="./assets/preferencias.js" defer></script>
+
+</head>
+<body>
+<a class="button primary skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="./index.html" aria-label="EcoIA, inicio"><img src="./assets/ecoia.svg" width="32" height="32" alt="" aria-hidden="true">Eco<span>IA</span></a>
+    <nav class="nav" aria-label="Navegación principal"><a href="./index.html" aria-current="page">Inicio</a><a href="./calcular/index.html">Simulador</a><a href="./biblioteca/index.html">Fuentes y datos</a></nav>
+    <details class="preferences" id="preferencias" hidden>
+      <summary>Accesibilidad</summary>
+      <div class="preferences-body">
+        <button id="preferencia-contraste" aria-pressed="false" hidden>Contraste alto</button>
+        <button id="preferencia-texto" aria-pressed="false" hidden>Texto ampliado</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="contenido" tabindex="-1">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">Huella operativa de la IA</p>
+      <h1>¿Cuántos recursos consume <em>tu uso de IA?</em></h1>
+      <p class="lead">Estimá la electricidad, el agua y las emisiones asociadas a un escenario de uso de ChatGPT, Gemini o Claude.</p>
+      <div class="toolbar">
+        <a class="button primary" href="calcular/index.html">Estimar mi consumo <span aria-hidden="true">→</span></a>
+        <a class="button" href="biblioteca/index.html">Explorar fuentes y datos</a>
+      </div>
+      <p class="small muted">El cálculo se hace en tu navegador, sin cargar un historial.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <img src="assets/acelerador-ia.jpg" alt="" width="1280" height="853" fetchpriority="high">
+    </div>
+  </div>
+</section>
+<section class="section alt" aria-labelledby="flujo">
+  <div class="wrap overview">
+    <div>
+      <h2 id="flujo">Del mensaje a la huella</h2>
+      <ol class="flow" aria-label="Secuencia del cálculo">
+        <li><strong>Uso de IA</strong><span>Consultas e intensidad</span></li>
+        <li><strong>Electricidad de inferencia</strong><span>Consumo estimado para responder</span></li>
+        <li class="flow-outputs"><ul aria-label="Indicadores derivados de la electricidad"><li>Agua directa</li><li>Agua indirecta</li><li>Emisiones de CO₂e</li></ul></li>
+      </ol>
+      <p class="small muted">El agua directa se asocia al centro de datos. El agua indirecta y las emisiones dependen de la generación eléctrica asumida.</p>
+    </div>
+    <aside class="hero-card">
+      <h2>Electricidad en el escenario central</h2>
+      <p class="muted">30 300 consultas en 202 semanas. Cada fila simula una ejecución alternativa.</p>
+      <div class="chart" aria-label="Electricidad acumulada en el escenario central" role="group">
+        <div class="bar-row"><span>ChatGPT</span><meter class="bar-meter ChatGPT" min="0" max="240" value="175.74" aria-hidden="true"></meter><span class="value">175,74 kWh</span></div>
+        <div class="bar-row"><span>Gemini</span><meter class="bar-meter Gemini" min="0" max="240" value="127.81" aria-hidden="true"></meter><span class="value">127,81 kWh</span></div>
+        <div class="bar-row"><span>Claude</span><meter class="bar-meter Claude" min="0" max="240" value="212.10" aria-hidden="true"></meter><span class="value">212,10 kWh</span></div>
+      </div>
+      <p class="small muted"><a href="articulo/index.html#2-evidencia-y-comparabilidad">Consultá los supuestos por plataforma</a>.</p>
+    </aside>
+  </div>
+</section>
+<section class="section" aria-labelledby="perfiles">
+  <div class="wrap">
+    <h2 id="perfiles">Elegí un punto de partida</h2>
+    <p class="muted measure">Los perfiles son ejemplos editables. Podés ajustar el período y el ritmo de uso a tus necesidades.</p>
+    <div class="cards">
+      <article class="card"><h3><a href="calcular/index.html?escenario=conservador">Conservador</a></h3><p>Apoyo profesional regular. 4 días por semana, 15 consultas al día e intensidad 1×.</p></article>
+      <article class="card"><h3><a href="calcular/index.html?escenario=central">Central</a></h3><p>Investigación, código y documentos. 5 días por semana, 30 consultas al día e intensidad 2×.</p></article>
+      <article class="card"><h3><a href="calcular/index.html?escenario=intensivo">Intensivo</a></h3><p>Procesamiento documental y tareas de mayor demanda. 6 días por semana, 50 consultas al día e intensidad 3×.</p></article>
+    </div>
+  </div>
+</section>
+<section class="section alt" aria-labelledby="evidencia">
+  <div class="wrap">
+    <h2 id="evidencia">De dónde salen las cifras</h2>
+    <div class="cards two">
+      <article class="card"><h3>Artículo original de OpenAI</h3><p>El estudio de Chun et al. documenta el consumo operativo de consultas de ChatGPT y Codex.</p><a href="https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf">Leer <cite lang="en">Inference Water and Energy Use</cite> (PDF oficial)</a></article>
+      <article class="card"><h3>Estudio y datos de EcoIA</h3><p>El artículo de Agustín Gómez Meléndez explica los escenarios, la sensibilidad y las diferencias de evidencia entre plataformas.</p><a href="articulo/index.html">Leer el artículo de EcoIA en HTML</a><br><a href="biblioteca/index.html#datos">Descargar los datos</a></article>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer"><div class="wrap"><p>EcoIA 4.0 · Agustín Gómez Meléndez</p><p><a href="./accesibilidad/index.html">Accesibilidad y privacidad</a></p></div></footer>
+</body>
+</html>

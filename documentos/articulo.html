@@ -1,0 +1,461 @@
+<h2 id="resumen">Resumen</h2>
+<p>Este estudio metodológico estima electricidad, agua directa e
+indirecta y emisiones de la electricidad asociada a la inferencia de
+tres asistentes generativos. Compara escenarios Conservador, Central e
+Intensivo en un horizonte ilustrativo de 202 semanas. La versión 4
+preserva la línea base, incorpora factores por período y evalúa sus
+resultados bajo distintos supuestos de dependencia e infraestructura.
+Con 30 300 consultas e intensidad 2×, el escenario central estima 175,74
+kWh para ChatGPT, 127,81 para Gemini y 212,10 para Claude. La cifra de
+ChatGPT usa una referencia media de ChatGPT y Codex. La estimación de
+Gemini extrapola una mediana de texto, y la de Claude corresponde a una
+hipótesis. Al excluir la evaporación atribuida a la hidroelectricidad,
+el agua indirecta de ChatGPT central cae de 666,60 a 345,42 L. En 20 000
+simulaciones por combinación, el P95 de electricidad de ChatGPT varía
+entre 258,82 y 322,35 kWh según la dependencia supuesta entre frecuencia
+e intensidad. Los resultados caracterizan magnitudes bajo escenarios. El
+suplemento permite auditar sus fuentes, reproducir los cálculos y
+modificar los supuestos.</p>
+<p><strong>Palabras clave.</strong> Inferencia, consumo eléctrico, agua,
+inteligencia artificial, análisis de sensibilidad.</p>
+<section id="abstract" lang="en">
+<h2>Abstract</h2>
+<p>This methodological study estimates operational electricity, direct
+and indirect water use, and electricity-related greenhouse gas emissions
+for three generative AI assistants. Conservative, central, and intensive
+profiles are evaluated over an illustrative 202-week horizon. Version 4
+preserves the original baseline, allows period-specific parameters, and
+assesses dependence and infrastructure assumptions. With 30,300 queries
+and 2× intensity, the central scenario yields 175.74 kWh for ChatGPT,
+127.81 for Gemini, and 212.10 for Claude. The ChatGPT input comes from a
+published ChatGPT and Codex mean. Gemini extrapolates a text-only
+median, and Claude uses a hypothetical input. Excluding evaporation
+allocated to hydropower reduces ChatGPT central-scenario indirect water
+from 666.60 to 345.42 L. With 20,000 draws per setting, the ChatGPT
+electricity P95 varies from 258.82 to 322.35 kWh depending on the
+assumed relationship between frequency and intensity. Results are
+conditional scenario estimates. The supplement documents data
+provenance, reproducible calculations, and an interactive viewer.</p>
+</section>
+<h2 id="introduccion">1. Introducción</h2>
+<p>El consumo de un asistente de IA depende del volumen de uso y del
+trabajo que se activa con cada mensaje. Una consulta puede requerir
+varias solicitudes de inferencia, llamadas a herramientas o generaciones
+adicionales. Para interpretar un caso de uso prolongado conviene conocer
+cuántos mensajes se enviaron, qué carga se atribuye a cada mensaje y qué
+infraestructura se supone. Esas condiciones cambian con el tiempo y
+condicionan la comparabilidad entre productos.</p>
+<p>Este trabajo pregunta cuánto cambian las estimaciones operativas con
+el perfil de uso, los períodos, la parametrización de plataforma y la
+convención de infraestructura. Distingue tres contrastes. H1 establece
+una propiedad algebraica del cálculo: la electricidad es proporcional al
+volumen con los otros factores fijos. H2 plantea que el orden por
+consulta puede cambiar al usar como unidad la tarea aceptada con calidad
+equivalente. H3 examina si la convención hidroeléctrica modifica de
+forma material el agua indirecta. Para este ejercicio, se fijó un umbral
+ilustrativo de 20 % antes de generar los resultados v4.</p>
+<h2 id="2-evidencia-y-comparabilidad">2. Evidencia y comparabilidad</h2>
+<p>Chun et al. (2026) atribuyen electricidad y agua a consultas de
+ChatGPT y Codex con una muestra del 0,1 % del tráfico de julio de 2026 y
+datos de infraestructura que cubren más del 27 % de su capacidad de
+inferencia. El consumo eléctrico medio de 2,90 Wh supera el P90 de 2,70
+Wh y la mediana de 0,33 Wh. Para estimar un total agregado, la v4 usa la
+media publicada como referencia. La diferencia con la mediana muestra la
+importancia de la cola derecha, aunque esos tres puntos solo describen
+parcialmente la distribución. El acceso a registros de GPU y centros
+hace posible la atribución en el estudio del proveedor.</p>
+<p>Elsworth et al. (2025) reportan para Gemini Apps una mediana de 0,24
+Wh por consulta textual en mayo de 2025. Google (2026) reproduce ese
+valor. Los períodos, las poblaciones y el estadístico difieren de los de
+OpenAI. Para Claude, la tarjeta de Claude 4 describe contabilidad
+corporativa y el <em>Economic Index</em> analiza tokens por conversación
+(Anthropic, 2025, 2026). La búsqueda dirigida documentada en el
+suplemento no encontró una medición comparable en Wh por consulta en
+esas fuentes.</p>
+<p><strong>Tabla 1. Procedencia de los valores base de
+electricidad</strong></p>
+<div class="scroll article-table" role="region" aria-label="Tabla del artículo" tabindex="0"><table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr>
+<th scope="col">Plataforma</th>
+<th scope="col">Evidencia pública</th>
+<th scope="col">Valor usado (Wh/consulta)</th>
+<th scope="col">Interpretación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGPT</td>
+<td>Media ChatGPT/Codex, julio de 2026</td>
+<td>2,900</td>
+<td>Referencia publicada</td>
+</tr>
+<tr>
+<td>Gemini</td>
+<td>Mediana textual, mayo de 2025</td>
+<td>2,109</td>
+<td>Extrapolación con razón 2,90/0,33</td>
+</tr>
+<tr>
+<td>Claude</td>
+<td>Indicadores corporativos y tokens</td>
+<td>3,500</td>
+<td>Supuesto editable, intervalo 1–8</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Nota.</em> En Gemini, el valor de 2,109 Wh resulta de multiplicar
+0,24 Wh por la razón media/mediana de OpenAI. La transferencia se trata
+como hipótesis de compatibilidad con la v3. Las cifras de emisiones de
+Google incorporan alcance 2 basado en mercado y partes de los alcances 1
+y 3. En el cálculo EcoIA se aplica a las tres plataformas una referencia
+de red derivada de OpenAI para EE. UU. La publicación de Google sirve
+para cotejar alcance y procedencia (Elsworth et al., 2025, tabla 2;
+World Resources Institute &amp; World Business Council for Sustainable
+Development, 2015).</p>
+<h2 id="3-metodos">3. Métodos</h2>
+<h3 id="frontera-volumen-e-intensidad">3.1. Frontera, volumen e
+intensidad</h3>
+<p>La frontera incluye electricidad de inferencia, agua consumida
+directamente en la instalación, agua indirecta y emisiones de la
+generación eléctrica. Entrenamiento, fabricación de equipos,
+infraestructura incorporada y dispositivos del usuario quedan fuera. El
+agua consumida se distingue de la extracción de agua y el volumen se
+interpreta por origen. La ubicación del servidor del caso permanece
+desconocida.</p>
+<p>La v3 documenta para la cuenta de referencia 202 semanas de
+antigüedad y 21 días activos de los 30 anteriores al corte. Los cinco
+días semanales del escenario central redondean esa señal reciente. La
+frecuencia diaria y la intensidad se establecen por diseño. Conservador
+ilustra apoyo profesional regular. Central ilustra análisis,
+programación y uso iterativo de documentos. Intensivo ilustra períodos
+de alta demanda que pueden incluir documentos extensos, razonamiento o
+agentes. El multiplicador 1× aplica la energía base de la plataforma.
+Los multiplicadores 2× y 3× representan dos y tres veces esa energía por
+mensaje, respectivamente.</p>
+<p><strong>Tabla 2. Escenarios del caso de referencia</strong></p>
+<div class="scroll article-table" role="region" aria-label="Tabla del artículo" tabindex="0"><table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr>
+<th scope="col">Escenario</th>
+<th scope="col">Días/semana</th>
+<th scope="col">Consultas/día</th>
+<th scope="col">Consultas/semana</th>
+<th scope="col">Consultas en 202 semanas</th>
+<th scope="col">Intensidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conservador</td>
+<td>4</td>
+<td>15</td>
+<td>60</td>
+<td>12 120</td>
+<td>1×</td>
+</tr>
+<tr>
+<td>Central</td>
+<td>5</td>
+<td>30</td>
+<td>150</td>
+<td>30 300</td>
+<td>2×</td>
+</tr>
+<tr>
+<td>Intensivo</td>
+<td>6</td>
+<td>50</td>
+<td>300</td>
+<td>60 600</td>
+<td>3×</td>
+</tr>
+</tbody>
+</table></div>
+<p>Una <em>consulta</em> es un mensaje de usuario. En escenario, el
+volumen de un período es semanas por días activos por semana por
+consultas por día por el factor de repetición. Para repartir trabajo, el
+volumen de cada plataforma se pondera por una fracción y las fracciones
+suman uno. En modo comparativo cada plataforma se evalúa con el volumen
+completo como alternativa. En modo de conteos se usan mensajes agregados
+por mes y plataforma. Los datos de ejemplo del suplemento son sintéticos
+y preservan diferencias entre cero y dato ausente.</p>
+<h3 id="calculo-por-plataforma-y-periodo">3.2. Cálculo por plataforma y
+período</h3>
+<p>Sean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mrow><mi>p</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">N_{pt}</annotation></semantics></math>
+las consultas en la plataforma
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+y el período
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>p</mi></msub><annotation encoding="application/x-tex">e_p</annotation></semantics></math>
+los Wh de referencia por consulta,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>t</mi></msub><annotation encoding="application/x-tex">a_t</annotation></semantics></math>
+la intensidad y
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mrow><mi>p</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">r_{pt}</annotation></semantics></math>
+el factor temporal. Sea
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>p</mi></msub><annotation encoding="application/x-tex">d_p</annotation></semantics></math>
+el agua directa por kWh,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>t</mi></msub><annotation encoding="application/x-tex">b_t</annotation></semantics></math>
+el agua indirecta sin evaporación atribuida,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>t</mi></msub><annotation encoding="application/x-tex">h_t</annotation></semantics></math>
+el incremento hidroeléctrico,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>t</mi></msub><annotation encoding="application/x-tex">z_t</annotation></semantics></math>
+la fracción de asignación y
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>t</mi></msub><annotation encoding="application/x-tex">c_t</annotation></semantics></math>
+las emisiones por kWh. El motor calcula primero cada período y luego
+suma por plataforma.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>p</mi><mi>t</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mrow><mi>p</mi><mi>t</mi></mrow></msub><msub><mi>e</mi><mi>p</mi></msub><msub><mi>a</mi><mi>t</mi></msub><msub><mi>r</mi><mrow><mi>p</mi><mi>t</mi></mrow></msub></mrow><mn>1000</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>W</mi><mrow><mi>p</mi><mi>t</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi></mrow></msubsup><mo>=</mo><msub><mi>E</mi><mrow><mi>p</mi><mi>t</mi></mrow></msub><msub><mi>d</mi><mi>p</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">E_{pt}=\frac{N_{pt} e_p a_t r_{pt}}{1000},\qquad W^{\mathrm{dir}}_{pt}=E_{pt}d_p.</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>W</mi><mrow><mi>p</mi><mi>t</mi></mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msubsup><mo>=</mo><msub><mi>E</mi><mrow><mi>p</mi><mi>t</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>t</mi></msub><mo>+</mo><msub><mi>z</mi><mi>t</mi></msub><msub><mi>h</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>C</mi><mrow><mi>p</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>p</mi><mi>t</mi></mrow></msub><msub><mi>c</mi><mi>t</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">W^{\mathrm{ind}}_{pt}=E_{pt}(b_t+z_t h_t),\qquad C_{pt}=E_{pt}c_t.</annotation></semantics></math></p>
+<p>Los cocientes de mL/consulta entre Wh/consulta se expresan
+numéricamente en L/kWh. El cociente análogo de g/Wh se expresa en
+kg/kWh. Los factores directos son 0,97/2,90 para ChatGPT y 0,26/0,24
+para Gemini. Claude usa el factor directo de ChatGPT por hipótesis. Un
+cociente de medianas se usa como aproximación y puede diferir de la
+mediana de los cocientes. Para agua indirecta,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>5</mn><mo>,</mo><mn>7</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>90</mn></mrow><annotation encoding="application/x-tex">b=5{,}7/2{,}90</annotation></semantics></math>
+y
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>11</mn><mo>−</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>,</mo><mn>90</mn></mrow><annotation encoding="application/x-tex">h=(11-5{,}7)/2{,}90</annotation></semantics></math>.
+Las emisiones usan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>5</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>90</mn></mrow><annotation encoding="application/x-tex">c=1{,}5/2{,}90</annotation></semantics></math>.
+Los promedios de electricidad y los factores indirectos de OpenAI
+provienen de coberturas distintas. Su cociente aproxima intensidades de
+referencia y carece de localización física para esta cuenta.</p>
+<h3 id="cambio-tecnologico-y-sensibilidad">3.3. Cambio tecnológico y
+sensibilidad</h3>
+<p>Chun et al. (2026) reportan reducciones medias de 27 % en
+electricidad y 49 % en agua directa entre marzo y julio de 2026.
+Aceleradores, reutilización de contexto, enrutamiento y eficiencia de
+software pueden reducir el consumo por consulta. Razonamiento,
+multimodalidad y agentes pueden aumentar el trabajo por mensaje. Esas
+fuerzas motivan el factor temporal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mrow><mi>p</mi><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">r_{pt}</annotation></semantics></math>.
+La línea base fija
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>p</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r_{pt}=1</annotation></semantics></math>
+en todo el horizonte. Para la sensibilidad se dividen las 202 semanas en
+dos mitades con el mismo volumen, se fija la segunda en 1× y se varía la
+primera entre 0,75× y 1,50×. Este experimento ilustra cambios
+estructurales sin extrapolar la tendencia de OpenAI ni identificar
+modelos usados por la cuenta. El visor permite parámetros por período y
+referencia de red.</p>
+<p>El análisis probabilístico conserva las distribuciones triangulares
+de la v3 para días, consultas, intensidad y parámetros de plataforma.
+Usa las combinaciones de los perfiles para los extremos y el modo de los
+parámetros de uso. Para Gemini, la razón media/mediana varía entre 1 y
+15, con modo 2,90/0,33. Para Claude, la energía varía entre 1 y 8 Wh,
+con modo 3,50 Wh. La v4 ensaya dependencia negativa, independencia y
+dependencia positiva con correlación latente de −0,5, 0 y +0,5 en una
+cópula gaussiana entre consultas diarias e intensidad, preservando las
+marginales. Se trabajan por separado las dos convenciones
+hidroeléctricas
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z=0</annotation></semantics></math>
+y
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z=1</annotation></semantics></math>)
+y se ensaya un multiplicador triangular conjunto sobre factores de agua
+indirecta y emisiones, de 0,75 a 1,50 con modo 1. Los factores directos
+permanecen fijos. La perturbación de red ilustra magnitud y carece de
+interpretación como distribución estimada de ubicaciones.</p>
+<p>Se ejecutaron 20 000 realizaciones por combinación con semilla
+20261210. Los resultados de las plataformas comparten los mismos sorteos
+de volumen e intensidad, lo que permite calcular diferencias pareadas
+condicionadas al diseño. Los percentiles P5, P50 y P95 son estadísticos
+de orden de la simulación. Se comparó la amplitud relativa entre tres
+semillas para la combinación independiente con evaporación atribuida.
+Compatibilidad de deterministas y Monte Carlo v3 se comprobó con
+tolerancia absoluta de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup><annotation encoding="application/x-tex">10^{-9}</annotation></semantics></math>.</p>
+<h2 id="resultados">4. Resultados</h2>
+<h3 id="consumo-simulado-y-equivalencias">4.1. Consumo simulado y
+equivalencias</h3>
+<p>El escenario intensivo acumula cinco veces las consultas del
+conservador y quince veces la electricidad, ya que triplica el
+multiplicador de intensidad (Figura 1). En el escenario central, ChatGPT
+da 175,74 kWh, 58,78 L de agua directa, 666,60 L de agua indirecta y
+90,90 kg CO<sub>2</sub>e. La Tabla 3 presenta cada plataforma como una
+ejecución alternativa de las mismas 30 300 consultas.</p>
+<figure>
+<img src="../recursos/figuras/escenarios.png"
+alt="Escenarios en 202 semanas. Las barras muestran ejecuciones alternativas con factores de red comunes. Fuente: cálculos de EcoIA, datos/escenarios.csv." />
+<figcaption aria-hidden="true">Escenarios en 202 semanas. Las barras
+muestran ejecuciones alternativas con factores de red comunes. Fuente:
+cálculos de EcoIA, datos/escenarios.csv.</figcaption>
+</figure>
+<p><strong>Tabla 3. Resultados del escenario central</strong></p>
+<div class="scroll article-table" role="region" aria-label="Tabla del artículo" tabindex="0"><table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr>
+<th scope="col">Plataforma</th>
+<th scope="col">Electricidad (kWh)</th>
+<th scope="col">Agua directa (L)</th>
+<th scope="col">Agua indirecta (L)</th>
+<th scope="col">Emisiones (kg CO<sub>2</sub>e)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGPT</td>
+<td>175,74</td>
+<td>58,78</td>
+<td>666,60</td>
+<td>90,90</td>
+</tr>
+<tr>
+<td>Gemini</td>
+<td>127,81</td>
+<td>138,46</td>
+<td>484,80</td>
+<td>66,11</td>
+</tr>
+<tr>
+<td>Claude</td>
+<td>212,10</td>
+<td>70,94</td>
+<td>804,52</td>
+<td>109,71</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Nota.</em> Intensidad 2×. Se incluye la evaporación atribuida a
+hidroelectricidad. El consumo de ejecutar el trabajo en las tres
+plataformas sería 515,65 kWh para 90 900 consultas. Si el volumen total
+se reparte según 60 %, 15 % y 25 %, se obtienen 177,64 kWh para las 30
+300 consultas distribuidas.</p>
+<p>Como referencia de magnitud, 175,74 kWh corresponden a unos 1 757
+ciclos de cinco minutos de un microondas de 1 200 W, o 2 170 horas de un
+televisor de 81 W. Los 58,78 L directos equivalen al volumen de 0,73
+duchas de 80 L y los 666,60 L indirectos a 8,33 duchas. Los 90,90 kg
+CO<sub>2</sub>e corresponden a unos 372 km de un vehículo de gasolina
+con el factor estadounidense de 0,393 kg CO<sub>2</sub>e/milla (U.S.
+Environmental Protection Agency, s. f.). Estas equivalencias convierten
+unidades con supuestos editables de potencia y consumo.</p>
+<h3 id="sensibilidad-contable-tecnologica-y-de-plataforma">4.2.
+Sensibilidad contable, tecnológica y de plataforma</h3>
+<p>Al excluir la evaporación atribuida a hidroelectricidad, el agua
+indirecta central de ChatGPT pasa de 666,60 a 345,42 L. La caída de
+321,18 L equivale a 48,2 % y supera el umbral ilustrativo de H3 (Figura
+2). El alcance del contraste es la magnitud asignada por las
+convenciones de cálculo.</p>
+<figure>
+<img src="../recursos/figuras/hidroelectricidad.png"
+alt="Agua indirecta de ChatGPT central bajo dos convenciones hidroeléctricas. Fuente: cálculos de EcoIA, datos/sensibilidad_individual.csv." />
+<figcaption aria-hidden="true">Agua indirecta de ChatGPT central bajo
+dos convenciones hidroeléctricas. Fuente: cálculos de EcoIA,
+datos/sensibilidad_individual.csv.</figcaption>
+</figure>
+<p>Ajustar la energía por consulta en la primera mitad a 0,75× o 1,50×
+cambia la electricidad de ChatGPT central a 153,77 o 219,68 kWh. Con el
+perfil central fijo, explorar solo la razón de extrapolación de Gemini
+produce un rango de 14,54 a 218,16 kWh. Variar solo la energía
+hipotética de Claude produce 60,60 a 484,80 kWh. El empate de
+electricidad con ChatGPT se produce si la razón de Gemini es 12,08, o si
+la energía de Claude es 2,90 Wh por consulta. Ambos umbrales caen dentro
+de los supuestos explorados.</p>
+<h3 id="dependencia-e-incertidumbre-de-simulacion">4.3. Dependencia e
+incertidumbre de simulación</h3>
+<p>El intervalo P5–P95 para la electricidad de ChatGPT va de 116,94 a
+258,82 kWh con asociación negativa y de 87,29 a 322,35 kWh con
+asociación positiva (Figura 3). La mediana cambia de 177,21 a 180,69
+kWh. La mayor diferencia por dependencia se manifiesta en las colas. En
+el caso independiente, los P5–P95 son 99,70–292,50 kWh para ChatGPT,
+41,93–242,33 para Gemini y 99,66–510,83 para Claude. Los intervalos de
+diferencias pareadas frente a ChatGPT incluyen ambos signos: −149,19 a
+11,87 kWh para Gemini y −59,70 a 267,37 para Claude. La mayor amplitud
+relativa entre las tres semillas fue 2,47 % de la media de sus tres
+estimaciones, en P95 de agua indirecta de Gemini. Esa comprobación
+evalúa estabilidad numérica con este tamaño de simulación.</p>
+<figure>
+<img src="../recursos/figuras/sensibilidad.png"
+alt="P5–P95 y mediana de electricidad de ChatGPT según la relación latente entre frecuencia e intensidad. Los puntos son P50 y las etiquetas indican P95. Fuente: cálculos de EcoIA, datos/sensibilidad_v4.csv." />
+<figcaption aria-hidden="true">P5–P95 y mediana de electricidad de
+ChatGPT según la relación latente entre frecuencia e intensidad. Los
+puntos son P50 y las etiquetas indican P95. Fuente: cálculos de EcoIA,
+datos/sensibilidad_v4.csv.</figcaption>
+</figure>
+<h2 id="discusion-y-conclusion">5. Discusión y conclusión</h2>
+<p>La comparación entre plataformas es sensible a la asimetría asumida
+en Gemini y a la calibración hipotética de Claude. El ejercicio muestra
+cómo cambian las magnitudes al hacer explícitos esos supuestos. En la
+cuenta de referencia, la frecuencia y la intensidad históricas siguen
+sin observación completa, y las cifras por período describen escenarios.
+Con conteos autorizados, el motor admitiría una cuantificación del
+volumen observado con cobertura mensual documentada. La intensidad,
+geografía y energía de cada respuesta todavía requerirían información
+adicional para atribuir consumo físico.</p>
+<p>Una evaluación de H2 debería seleccionar tareas comparables de
+investigación, documentos y código, asignar aleatoriamente el orden y
+aplicar una rúbrica de aceptación con evaluación ciega. Se registraría
+versión, número de consultas, repeticiones, tokens disponibles y calidad
+por tarea. Para medir energía por tarea se requeriría telemetría con
+frontera equivalente. En el alcance de esta versión, H1 queda verificada
+como propiedad del motor y H3 como sensibilidad contable. H2 permanece
+sin contrastación empírica.</p>
+<p>El aporte de la v4 es permitir que artículo, tablas, visor y cálculo
+compartan un registro versionado de parámetros y que cada resultado
+principal se rastree a un documento o a un supuesto. La diferencia entre
+escenarios puede ser de un orden considerable dentro de una misma
+plataforma, y la asignación hidroeléctrica puede cambiar sustancialmente
+el volumen indirecto comunicado. Para uso profesional y pedagógico, la
+lectura conjunta de escenario, procedencia e incertidumbre es más
+informativa que ordenar las plataformas por una cifra central.</p>
+<h2 id="reproducibilidad-y-declaracion-de-uso-de-ia">Reproducibilidad y
+declaración de uso de IA</h2>
+<p>El suplemento aporta el protocolo, el manifiesto de fuentes, la
+matriz de evidencia, los escenarios y percentiles v4, las referencias de
+regresión v3 y pruebas del motor. El visor funciona localmente y exporta
+CSV y JSON. El formato de configuración recupera intensidad, factores,
+perfiles y períodos. El archivo de ejemplo es sintético y el paquete no
+incluye conversaciones privadas. ChatGPT se utilizó para apoyar la
+extracción y el cotejo documental, la redacción, el desarrollo del
+código y la verificación técnica. El manuscrito se presenta como
+documento de trabajo. La revisión editorial y la decisión de
+sometimiento corresponden al autor.</p>
+<h2 id="referencias">Referencias</h2>
+<p>Anthropic. (2025). <em>Claude 4 system card</em>. <a
+href="https://www-cdn.anthropic.com/6d8a8055020700718b0c49369f60816ba2a7c285/Claude%204%20System%20Card.pdf">Ficha
+de sistema</a>.</p>
+<p>Anthropic. (2026, 26 de junio). <em>Anthropic Economic Index report:
+Cadences</em>. <a
+href="https://www.anthropic.com/research/economic-index-june-2026-report">Informe</a>.</p>
+<p>Chun, S., Donnelly, R., Mohammad, A., &amp; Gaubert, R. (2026, 9 de
+diciembre). <em>Inference water and energy use</em>. OpenAI. <a
+href="https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf">Informe
+técnico</a>.</p>
+<p>Elsworth, C., Huang, K., Patterson, D., Schneider, I., Sedivy, R.,
+Goodman, S., Townsend, B., Ranganathan, P., Dean, J., Vahdat, A., Gomes,
+B., &amp; Manyika, J. (2025). <em>Measuring the environmental impact of
+delivering AI at Google scale</em> (arXiv:2508.15734v1)
+[Prepublicación]. arXiv. <a
+href="https://doi.org/10.48550/arXiv.2508.15734">https://doi.org/10.48550/arXiv.2508.15734</a>.</p>
+<p>Google. (2026). <em>Google 2026 environmental report</em>. <a
+href="https://sustainability.google/files/google-2026-environmental-report.pdf">Informe
+ambiental</a>.</p>
+<p>U.S. Environmental Protection Agency. (s. f.). <em>Greenhouse gas
+equivalencies calculator: Calculations and references</em>. <a
+href="https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references">Referencia
+de equivalencias</a>.</p>
+<p>World Resources Institute, &amp; World Business Council for
+Sustainable Development. (2015). <em>GHG Protocol Scope 2 guidance: An
+amendment to the GHG Protocol Corporate Standard</em>. <a
+href="https://ghgprotocol.org/scope-2-guidance">Guía de alcance
+2</a>.</p>

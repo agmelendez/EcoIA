@@ -1,0 +1,36 @@
+.layout { display: grid; grid-template-columns: minmax(17rem,.88fr) minmax(0,1.45fr); gap: 1.1rem; align-items: start; }
+.layout > div { min-inline-size: 0; }
+.panel { margin-bottom: 1rem; }
+.panel h2 { font-size: 1.55rem; }
+.layout > div:first-child .panel { border-block-start-color: var(--accent); }
+.layout > div:nth-child(2) .panel { border-block-start-color: var(--secondary); }
+.presets { display: flex; flex-wrap: wrap; gap: .35rem; }
+.presets button { flex: 1 1 auto; font-size: .9rem; padding-inline: .55rem; }
+label { display: block; font-size: .93rem; font-weight: 650; }
+input, select { width: 100%; min-inline-size: 0; min-block-size: 2.75rem; margin-top: .2rem; padding: .48rem .5rem; border: 1px solid var(--muted); border-radius: .45rem; background: var(--paper); color: var(--ink); font: inherit; }
+input[aria-invalid="true"] { border: 2px solid var(--alert); }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem .65rem; }
+.grid.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.spaced { margin-top: .8rem; }
+.tight { margin-bottom: .45rem; }
+.item { border: 1px solid var(--line); border-radius: .7rem; margin-block: .65rem; padding: .7rem; min-inline-size: 0; }
+.item legend { font-weight: 800; padding-inline: .3rem; }
+.item summary { margin-top: .55rem; }
+.compact { font-size: .88rem; }
+.danger { color: var(--alert); }
+.section-detail { border-top: 1px solid var(--line); padding-top: .8rem; margin-top: .8rem; }
+.error { color: var(--alert); margin: .55rem 0 0; font-weight: 700; }
+.error:empty { display: none; }
+.compare-table { min-inline-size: 25rem; }
+.compare-table th:not(:first-child), .compare-table td { text-align: end; }
+.compare-table th, .compare-table td { line-height: 1.28; }
+.period-title { margin: .45rem 0 0; color: var(--muted); }
+.equiv { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; margin-block: .8rem; }
+.equiv div { background: var(--soft); border-radius: .5rem; padding: .5rem .6rem; overflow-wrap: anywhere; }
+.equiv strong { display: block; color: var(--accent); font: 700 1.17rem/1.55 var(--mono); }
+.simple-list { padding-inline-start: 1.2rem; }
+.simple-list li { margin-block: .3rem; }
+@media (max-width: 54rem) { .layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 28rem) { .grid.three { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 20rem) { .grid, .equiv { grid-template-columns: minmax(0,1fr); } }
+@media print { .layout { display: block; } }

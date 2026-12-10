@@ -1,0 +1,6 @@
+platform,parameter,assumption_low,assumption_high,metric,result_low,result_high
+Gemini,Razón media/mediana,1,15,kWh,14.544,218.16
+Claude,Wh por consulta,1,8,kWh,60.6,484.8
+ChatGPT,Asignación hidroeléctrica,0,1,indirect_L,345.4200000000001,666.6000000000001
+ChatGPT,Factor energético primera mitad,0.75,1.5,kWh,153.7725,219.675
+ChatGPT,Multiplicador conjunto de red,0.75,1.5,kgCO2e,68.17500000000001,136.35000000000002

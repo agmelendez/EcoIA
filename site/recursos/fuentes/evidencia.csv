@@ -1,0 +1,21 @@
+id,fuente,localizador,indicador,estadistico,valor,unidad,periodo,poblacion_o_geografia,estado,uso
+E01,OA,"p. 11, tabla 1",Electricidad,Media,2.90,Wh/consulta,2026-07,ChatGPT/Codex,Reportado,Referencia ChatGPT
+E02,OA,"p. 11, tabla 1",Electricidad,Mediana,0.33,Wh/consulta,2026-07,ChatGPT/Codex,Reportado,Razón ilustrativa media/mediana
+E03,OA,"p. 11, tabla 1",Electricidad,P90,2.70,Wh/consulta,2026-07,ChatGPT/Codex,Reportado,Contexto de asimetría
+E04,OA,"p. 11, tabla 1",Agua directa,Media,0.97,mL/consulta,2026-07,ChatGPT/Codex,Reportado,Factor directo por cociente de medias
+E05,OA,"p. 11, tabla 1",Agua indirecta,Media,11,mL/consulta,2026-07,Centros cubiertos en EE. UU.,Reportado,Convención con evaporación hidroeléctrica
+E06,OA,"p. 11, tabla 1",Agua indirecta,Media,5.7,mL/consulta,2026-07,Centros cubiertos en EE. UU.,Reportado,Convención sin evaporación hidroeléctrica
+E07,OA,"p. 11, tabla 1",Emisiones de electricidad,Media,1.5,g CO2e/consulta,2026-07,Centros cubiertos en EE. UU.,Reportado,Referencia de red común
+E08,GL,"§4.2, tabla 2",Electricidad,Mediana,0.24,Wh/consulta,2025-05,Gemini Apps texto,Reportado,Base de extrapolación
+E09,GL,"§4.2, tabla 2",Agua directa,Mediana,0.26,mL/consulta,2025-05,Gemini Apps texto,Reportado,Factor directo por cociente de medianas
+E10,GL,"§4.2, tabla 2",Emisiones,Mediana,0.03,g CO2e/consulta,2025-05,Gemini Apps texto,Reportado,Contexto contable con alcance 2 de mercado y componentes de alcances 1 y 3
+E11,OA,"pp. 12–13, figuras 1 y 2",Cambio temporal de medias,Reducción,"27% electricidad; 49% agua directa",%,2026-03 a 2026-07,Tráfico cubierto,Reportado,Contexto temporal sin extrapolar
+E12,AN_CARD,"p. 8, §1.1.4",Huella corporativa,Declaración,,,2025,Anthropic,Contextual,Alcance corporativo
+E13,AN_USAGE,"figura 2.3",Costo computacional,Tokens,,,2026,Conversaciones clasificadas en Claude,Contextual,Unidad distinta de energía
+E14,GL_2026,"pasaje sobre energía por prompt; nota 50",Electricidad,Mediana,0.24,Wh/consulta,2025-05,Gemini Apps texto,Fuente derivada,cotejo de transcripción
+E15,EPA,"Miles driven by the average gasoline-powered passenger vehicle",Equivalencia vehicular,Factor,0.393,kg CO2e/milla,2022,Auto y camioneta ligera a gasolina en EE. UU.,Reportado,Dividir por 1.609344 para kg/km
+H01,E01; E02; E08,Parámetro Gemini,Electricidad,Gemini v3,,Wh/consulta,Escenario,Contrafactual,Hipótesis derivada,0.24 × (2.90 / 0.33); rango de razón 1–15
+H02,Proyecto,Parámetro Claude,Electricidad,Claude v3,3.50,Wh/consulta,Escenario,Contrafactual,Hipótesis,Intervalo exploratorio 1–8 Wh
+H03,E04; E01; E08; E09,Factores directos,Agua directa,Cocientes agregados,,L/kWh,Escenario,Contrafactual,Aproximación,Claude hereda factor de OpenAI
+H04,E01; E05; E06; E07,Factores indirectos,Agua indirecta y CO2e,Cocientes agregados,,L/kWh y kg CO2e/kWh,Escenario,Referencia estadounidense,Aproximación,Factores comunes con cobertura distinta entre denominador y numerador
+H05,Proyecto,Diseño de sensibilidad,Dependencia y factores de red,Alternativas,,Adimensional,Escenario,Contrafactual,Hipótesis,"Correlación latente −0.5 a +0.5; multiplicador ambiental 0.75 a 1.50"

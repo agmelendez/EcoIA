@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Configurá escenarios de uso y compará electricidad, agua y emisiones.">
+<title>Simulador | EcoIA</title>
+<link rel="icon" href="../assets/ecoia.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/portal.css">
+<link rel="stylesheet" href="../assets/calculadora.css">
+<script src="../assets/preferencias.js" defer></script>
+<script src="../assets/datos.js" defer></script><script src="../assets/motor.js" defer></script><script src="../assets/importacion.js" defer></script><script src="../assets/visor.js" defer></script>
+</head>
+<body>
+<a class="button primary skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html" aria-label="EcoIA, inicio"><img src="../assets/ecoia.svg" width="32" height="32" alt="" aria-hidden="true">Eco<span>IA</span></a>
+    <nav class="nav" aria-label="Navegación principal"><a href="../index.html">Inicio</a><a href="../calcular/index.html" aria-current="page">Simulador</a><a href="../biblioteca/index.html">Fuentes y datos</a></nav>
+    <details class="preferences" id="preferencias" hidden>
+      <summary>Accesibilidad</summary>
+      <div class="preferences-body">
+        <button id="preferencia-contraste" aria-pressed="false" hidden>Contraste alto</button>
+        <button id="preferencia-texto" aria-pressed="false" hidden>Texto ampliado</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="contenido" tabindex="-1" class="wrap">
+<header class="page-head"><h1>Estimá tu consumo</h1><p class="lead">Elegí un perfil y adaptá el período, el volumen y la intensidad. Las cifras cambian con los supuestos y se calculan localmente.</p><p><a href="#results-title">Ir a los resultados</a></p></header>
+<noscript><p class="note">El simulador necesita JavaScript para calcular. Podés <a href="../biblioteca/index.html#datos">descargar los escenarios y los datos</a> de la biblioteca.</p></noscript>
+<div class="layout">
+<div>
+<section class="panel" aria-labelledby="profile-title">
+<h2 id="profile-title">Configurá el uso</h2>
+<div class="presets" id="presets" role="group" aria-label="Escenario de referencia"></div>
+<p class="small spaced" id="profile-help"></p>
+<label for="mode">Forma de uso</label>
+<select id="mode" aria-describedby="mode-help"><option value="compare">Comparar el mismo trabajo</option><option value="mix">Repartir un solo volumen</option><option value="observed" hidden>Conteos agregados importados</option></select>
+<p class="small muted spaced" id="mode-help"></p><div class="grid three" id="shares" hidden></div>
+<div id="periods"></div>
+<div class="toolbar compact" id="period-tools"><button id="add-period" type="button">Agregar período</button><button id="two-periods" type="button" aria-describedby="two-periods-help">Cargar ejemplo de dos mitades</button><p id="two-periods-help" class="muted tight">El ejemplo reemplaza los períodos editados por dos mitades del perfil de referencia. La primera usa 1,5 veces la energía por consulta.</p></div>
+<details class="section-detail" id="advanced"><summary>Parámetros de plataforma</summary><div id="advanced-fields" class="spaced"></div><p class="small muted spaced">ChatGPT usa una media publicada con Codex. Gemini extrapola su mediana textual. Claude usa una hipótesis editable. Los factores de agua directa son aproximaciones.</p></details>
+<p id="error" class="error" role="alert"></p>
+</section>
+<section class="panel" aria-labelledby="save-title"><h2 id="save-title">Guardá tu escenario</h2>
+<div class="toolbar compact"><button id="csv" class="primary">Exportar CSV</button><button id="json">Exportar JSON</button></div>
+<label class="spaced" for="import">Recuperar configuración EcoIA 4.0 (.json)</label><input id="import" type="file" accept=".json,application/json" aria-describedby="limite-importacion">
+<p id="limite-importacion" class="small muted">Hasta 512 KiB y 240 períodos. El archivo se lee en tu dispositivo.</p>
+<p id="import-message" class="small spaced" role="status"></p></section>
+</div>
+<div>
+<section class="panel" aria-labelledby="results-title"><h2 id="results-title" tabindex="-1">Resultados acumulados</h2><p class="note" id="result-note"></p>
+<p id="result-status" class="sr" role="status"></p>
+<div class="scroll" id="table" role="region" tabindex="0" aria-label="Tabla desplazable de resultados"></div>
+<label class="spaced" for="metric">Indicador para los gráficos</label><select id="metric"><option value="kWh">Electricidad (kWh)</option><option value="direct_L">Agua directa (L)</option><option value="indirect_L">Agua indirecta (L)</option><option value="kgCO2e">Emisiones (kg CO₂e)</option></select>
+<div id="bars" class="chart" role="group" aria-label="Comparación gráfica del indicador elegido"></div>
+<details id="by-period"><summary>Resultados por período</summary><div id="period-bars" class="chart"></div><div id="period-table" class="scroll" role="region" tabindex="0" aria-label="Tabla desplazable de resultados por período"></div></details></section>
+<section class="panel" aria-labelledby="eq-title"><h2 id="eq-title">¿A qué equivale?</h2>
+<label for="equiv-platform">Plataforma</label><select id="equiv-platform"><option>ChatGPT</option><option>Gemini</option><option>Claude</option></select>
+<div class="equiv" id="equiv"></div><details><summary>Ajustar equivalencias</summary><div class="grid spaced" id="equiv-fields"></div></details>
+<p class="small muted spaced">Por defecto, cada ciclo de microondas dura 5 minutos a 1 200 W y cada ducha equivale a 80 litros. El automóvil usa un factor EPA estadounidense. El agua directa corresponde al centro de datos y la indirecta a la generación eléctrica.</p></section>
+<section class="panel" aria-labelledby="sensitivity-title"><h2 id="sensitivity-title">¿Cuánto cambian los resultados?</h2>
+<p class="small muted">Resultados de 20 000 simulaciones por combinación para el caso base de 202 semanas. Los percentiles corresponden a los supuestos del estudio. Los controles de esta sección exploran la tabla publicada.</p>
+<div class="grid"><label>Asociación uso–intensidad<select id="s-association"><option value="-0.5">Negativa</option><option value="0" selected>Independencia</option><option value="0.5">Positiva</option></select></label><label>Agua hidroeléctrica<select id="s-hydro"><option value="1">Incluir evaporación atribuida</option><option value="0">Excluir evaporación atribuida</option></select></label></div>
+<div class="scroll spaced" id="sensitivity" role="region" tabindex="0" aria-label="Tabla desplazable de percentiles"></div></section>
+</div></div>
+<section class="panel" aria-labelledby="guide-title"><h2 id="guide-title">Cómo interpretar los resultados</h2>
+<ul class="simple-list"><li>Una consulta es un mensaje y puede activar varias solicitudes. La intensidad expresa cuántas veces se aplica la energía base por consulta.</li><li>En modo comparativo, cada fila representa una ejecución completa alternativa. En reparto, las tres filas suman el volumen distribuido. En conteos importados, los huecos quedan explícitos.</li><li>Un período aplica sus propios volúmenes y factores. El ajuste temporal modifica la energía por consulta y se propaga al agua y al CO₂e.</li><li>La red de referencia es un supuesto estadounidense común. Los resultados se limitan a inferencia operativa y describen escenarios. La comparación entre proveedores depende de la calidad de sus parámetros y del tipo de tarea.</li></ul>
+<p class="small tight"><a href="../articulo/index.html">Leer los métodos y el alcance</a> · <a href="../biblioteca/index.html">Ver las fuentes verificadas</a></p></section>
+</main>
+<footer class="footer"><div class="wrap"><p>EcoIA 4.0 · Agustín Gómez Meléndez</p><p><a href="../accesibilidad/index.html">Accesibilidad y privacidad</a></p></div></footer>
+</body>
+</html>

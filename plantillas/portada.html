@@ -1,0 +1,58 @@
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">Huella operativa de la IA</p>
+      <h1>¿Cuántos recursos consume <em>tu uso de IA?</em></h1>
+      <p class="lead">Estimá la electricidad, el agua y las emisiones asociadas a un escenario de uso de ChatGPT, Gemini o Claude.</p>
+      <div class="toolbar">
+        <a class="button primary" href="calcular/index.html">Estimar mi consumo <span aria-hidden="true">→</span></a>
+        <a class="button" href="biblioteca/index.html">Explorar fuentes y datos</a>
+      </div>
+      <p class="small muted">El cálculo se hace en tu navegador, sin cargar un historial.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <img src="assets/acelerador-ia.jpg" alt="" width="1280" height="853" fetchpriority="high">
+    </div>
+  </div>
+</section>
+<section class="section alt" aria-labelledby="flujo">
+  <div class="wrap overview">
+    <div>
+      <h2 id="flujo">Del mensaje a la huella</h2>
+      <ol class="flow" aria-label="Secuencia del cálculo">
+        <li><strong>Uso de IA</strong><span>Consultas e intensidad</span></li>
+        <li><strong>Electricidad de inferencia</strong><span>Consumo estimado para responder</span></li>
+        <li class="flow-outputs"><ul aria-label="Indicadores derivados de la electricidad"><li>Agua directa</li><li>Agua indirecta</li><li>Emisiones de CO₂e</li></ul></li>
+      </ol>
+      <p class="small muted">El agua directa se asocia al centro de datos. El agua indirecta y las emisiones dependen de la generación eléctrica asumida.</p>
+    </div>
+    <aside class="hero-card">
+      <h2>Electricidad en el escenario central</h2>
+      <p class="muted">{{CONSULTAS_CENTRALES}} consultas en {{SEMANAS_REFERENCIA}} semanas. Cada fila simula una ejecución alternativa.</p>
+      <div class="chart" aria-label="Electricidad acumulada en el escenario central" role="group">
+        {{BARRAS_CENTRALES}}
+      </div>
+      <p class="small muted"><a href="articulo/index.html#2-evidencia-y-comparabilidad">Consultá los supuestos por plataforma</a>.</p>
+    </aside>
+  </div>
+</section>
+<section class="section" aria-labelledby="perfiles">
+  <div class="wrap">
+    <h2 id="perfiles">Elegí un punto de partida</h2>
+    <p class="muted measure">Los perfiles son ejemplos editables. Podés ajustar el período y el ritmo de uso a tus necesidades.</p>
+    <div class="cards">
+      <article class="card"><h3><a href="calcular/index.html?escenario=conservador">Conservador</a></h3><p>Apoyo profesional regular. 4 días por semana, 15 consultas al día e intensidad 1×.</p></article>
+      <article class="card"><h3><a href="calcular/index.html?escenario=central">Central</a></h3><p>Investigación, código y documentos. 5 días por semana, 30 consultas al día e intensidad 2×.</p></article>
+      <article class="card"><h3><a href="calcular/index.html?escenario=intensivo">Intensivo</a></h3><p>Procesamiento documental y tareas de mayor demanda. 6 días por semana, 50 consultas al día e intensidad 3×.</p></article>
+    </div>
+  </div>
+</section>
+<section class="section alt" aria-labelledby="evidencia">
+  <div class="wrap">
+    <h2 id="evidencia">De dónde salen las cifras</h2>
+    <div class="cards two">
+      <article class="card"><h3>Artículo original de OpenAI</h3><p>El estudio de Chun et al. documenta el consumo operativo de consultas de ChatGPT y Codex.</p><a href="https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf">Leer <cite lang="en">Inference Water and Energy Use</cite> (PDF oficial)</a></article>
+      <article class="card"><h3>Estudio y datos de EcoIA</h3><p>El artículo de Agustín Gómez Meléndez explica los escenarios, la sensibilidad y las diferencias de evidencia entre plataformas.</p><a href="articulo/index.html">Leer el artículo de EcoIA en HTML</a><br><a href="biblioteca/index.html#datos">Descargar los datos</a></article>
+    </div>
+  </div>
+</section>
